@@ -1,0 +1,143 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--bg);
+}
+
+.sidebar {
+  width: 280px;
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+}
+
+.brand {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #6366f1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-right: 12px;
+}
+
+.brand h1 {
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+}
+
+.brand p {
+  margin: 0;
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.nav-menu {
+  margin-top: 1.5rem;
+}
+
+.nav-link {
+  display: block;
+  color: var(--link-text);
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--link-bg-hover);
+  color: var(--link-text-active);
+}
+
+.main-content {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-footer .status-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sidebar-footer .status-box i {
+  font-size: 1.25rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.sidebar-footer .status-box strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.sidebar-footer .status-box span {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.72);
+}
+
+.avatar-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#4f46e5,#06b6d4);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.topbar .top-actions .btn { border-radius: 8px; }
+
+.nav-link.active {
+  background: linear-gradient(90deg, rgba(79,70,229,0.16), rgba(6,182,212,0.08));
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .avatar-sm { display:none; }
+}
+
+.topbar {
+  background: var(--topbar-bg);
+  color: var(--topbar-text);
+  border-bottom: 1px solid rgba(229,231,235,0.8);
+  min-height: 88px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dark-theme .topbar {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.content-area {
+  background: transparent;
+  flex: 1;
+}
+
+@media (max-width: 992px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+}

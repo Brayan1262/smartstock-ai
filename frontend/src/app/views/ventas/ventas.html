@@ -1,0 +1,181 @@
+<section class="ventas-page">
+
+  <div class="page-header">
+    <div>
+      <span class="section-label">Ventas</span>
+      <h2>Registrar nueva venta</h2>
+      <p>Selecciona productos, calcula el total y actualiza el stock automáticamente.</p>
+    </div>
+
+    <div class="header-badge">
+      <i class="bi bi-cart-check"></i>
+      Venta inteligente
+    </div>
+  </div>
+
+  <div *ngIf="mensajeExito" class="alert alert-success custom-alert">
+    <i class="bi bi-check-circle-fill"></i>
+    {{ mensajeExito }}
+  </div>
+
+  <div *ngIf="mensajeError" class="alert alert-danger custom-alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    {{ mensajeError }}
+  </div>
+
+  <div *ngIf="cargando" class="loading-card">
+    <div class="spinner-border text-primary"></div>
+    <p>Cargando productos...</p>
+  </div>
+
+  <div class="row g-4" *ngIf="!cargando">
+
+    <div class="col-lg-5">
+      <div class="panel-card">
+        <div class="card-title-box">
+          <div class="icon-box blue">
+            <i class="bi bi-box-seam"></i>
+          </div>
+          <div>
+            <h4>Agregar producto</h4>
+            <p>Elige un producto disponible para la venta.</p>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Producto</label>
+          <select class="form-select" [(ngModel)]="productoSeleccionadoId">
+            <option [ngValue]="null">Selecciona un producto</option>
+            <option *ngFor="let producto of productos" [ngValue]="producto.id">
+              {{ producto.nombre }} - Stock: {{ producto.stockActual }} - S/ {{ producto.precioVenta | number:'1.2-2' }}
+            </option>
+          </select>
+        </div>
+
+        <div class="selected-product" *ngIf="obtenerProductoSeleccionado() as producto">
+          <div>
+            <strong>{{ producto.nombre }}</strong>
+            <span>{{ producto.sku }}</span>
+          </div>
+          <div>
+            <small>Stock disponible</small>
+            <strong>{{ producto.stockActual }}</strong>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Cantidad</label>
+          <input
+            type="number"
+            class="form-control"
+            min="1"
+            [max]="obtenerProductoSeleccionado()?.stockActual || 999"
+            [(ngModel)]="cantidad"
+          />
+          <div class="form-help text-secondary mt-1">
+            Ingresa una cantidad mayor a 0 y hasta el stock disponible.
+          </div>
+        </div>
+
+        <button
+          class="btn btn-primary w-100 action-btn"
+          [disabled]="!productoSeleccionadoId || cantidad <= 0"
+          (click)="agregarProducto()"
+        >
+          <i class="bi bi-plus-circle me-2"></i>
+          Agregar al carrito
+        </button>
+      </div>
+
+      <div class="panel-card mt-4">
+        <div class="card-title-box">
+          <div class="icon-box purple">
+            <i class="bi bi-pencil-square"></i>
+          </div>
+          <div>
+            <h4>Observación</h4>
+            <p>Agrega una nota para la venta.</p>
+          </div>
+        </div>
+
+        <textarea class="form-control" rows="4" [(ngModel)]="observacion"></textarea>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="panel-card">
+        <div class="card-title-box">
+          <div class="icon-box green">
+            <i class="bi bi-cart4"></i>
+          </div>
+          <div>
+            <h4>Carrito de venta</h4>
+            <p>Productos listos para registrar.</p>
+          </div>
+        </div>
+
+        <div *ngIf="carrito.length === 0" class="empty-cart">
+          <i class="bi bi-cart-x"></i>
+          <h5>Carrito vacío</h5>
+          <p>Agrega productos para iniciar una venta.</p>
+        </div>
+
+        <div class="table-responsive" *ngIf="carrito.length > 0">
+          <table class="table align-middle custom-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Cant.</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of carrito; let i = index">
+                <td>
+                  <strong>{{ item.nombre }}</strong>
+                  <span>{{ item.sku }}</span>
+                </td>
+                <td>{{ item.cantidad }}</td>
+                <td>S/ {{ item.precioUnitario | number:'1.2-2' }}</td>
+                <td>
+                  <strong>S/ {{ item.subtotal | number:'1.2-2' }}</strong>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-danger" (click)="eliminarProducto(i)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="total-box" *ngIf="carrito.length > 0">
+          <span>Total de venta</span>
+          <strong>S/ {{ calcularTotal() | number:'1.2-2' }}</strong>
+        </div>
+
+        <button
+          class="btn btn-success w-100 action-btn mt-3"
+          [disabled]="guardando || carrito.length === 0"
+          (click)="registrarVenta()">
+
+          <span *ngIf="!guardando">
+            <i class="bi bi-check2-circle"></i>
+            Registrar venta
+          </span>
+
+          <span *ngIf="guardando">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Registrando...
+          </span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</section>

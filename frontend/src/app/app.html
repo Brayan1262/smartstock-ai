@@ -1,0 +1,121 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand p-4">
+      <div class="brand-icon">SS</div>
+
+      <div>
+        <h1>SmartStock AI</h1>
+        <p>Inventario inteligente</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu px-3 pb-4">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-speedometer2 me-2"></i>
+        Dashboard
+      </a>
+
+      <a
+        routerLink="/productos"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-box-seam me-2"></i>
+        Productos
+      </a>
+
+      <a
+        routerLink="/ventas"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-cart-check me-2"></i>
+        Ventas
+      </a>
+
+      <a
+        routerLink="/historial-ventas"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-clock-history me-2"></i>
+        Historial de ventas
+      </a>
+
+      <a
+        routerLink="/recomendaciones"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-lightning-charge me-2"></i>
+        Recomendaciones IA
+      </a>
+
+      <a
+        routerLink="/asistente"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-robot me-2"></i>
+        Asistente IA
+      </a>
+
+      <a
+        routerLink="/perfil"
+        routerLinkActive="active"
+        class="nav-link d-flex align-items-center mb-2"
+      >
+        <i class="bi bi-person-circle me-2"></i>
+        Perfil
+      </a>
+    </nav>
+
+    <div class="sidebar-footer px-4 pb-4">
+      <div class="status-box">
+        <i class="bi bi-cpu"></i>
+        <div>
+          <strong>SmartStock AI</strong>
+          <span>Sistema activo</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar d-flex align-items-center justify-content-between px-4">
+      <div>
+        <h2>SmartStock AI</h2>
+        <p class="small text-secondary">
+          Panel de control empresarial para tu inventario
+        </p>
+      </div>
+
+      <div class="top-actions d-flex align-items-center gap-3">
+        <span class="badge bg-light text-dark p-2">
+          <i class="bi bi-hdd-network me-1"></i>
+          Backend: http://localhost:8080
+        </span>
+
+        <button class="btn btn-sm btn-outline-secondary" (click)="toggleTheme()" title="Cambiar tema">
+          <i class="bi" [ngClass]="isDark ? 'bi-brightness-high-fill' : 'bi-moon-fill'"></i>
+        </button>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="avatar-sm">BC</div>
+          <div class="d-none d-md-block">
+            <div class="small">Brayan Chavez</div>
+            <div class="tiny text-muted">Administrador</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content-area p-4">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

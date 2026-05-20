@@ -1,0 +1,32 @@
+.page-shell {
+  background: #f8fafc;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.search-box input {
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.table-responsive {
+  background: #ffffff;
+}
+
+.table tbody tr td {
+  vertical-align: middle;
+}
+
+.stock-bajo {
+  background: linear-gradient(90deg,#fff7ed,#fff2e8);
+  color: #b45309;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.table th,
+.table td {
+  border-top: none;
+}

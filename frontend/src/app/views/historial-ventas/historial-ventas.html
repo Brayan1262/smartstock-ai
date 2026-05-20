@@ -1,0 +1,98 @@
+<section class="historial-page">
+  <div class="page-header">
+    <div>
+      <span class="section-label">Historial</span>
+      <h2>Historial de ventas</h2>
+      <p>Revisa todas las ventas registradas en el sistema.</p>
+    </div>
+
+    <div class="header-badge">
+      <i class="bi bi-clock-history"></i>
+      Historial completo
+    </div>
+  </div>
+
+  <div *ngIf="mensajeError" class="alert alert-danger custom-alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    {{ mensajeError }}
+  </div>
+
+  <div *ngIf="cargando" class="loading-card">
+    <div class="spinner-border text-primary"></div>
+    <p>Cargando ventas...</p>
+  </div>
+
+  <div *ngIf="!cargando && !mensajeError" class="row g-4">
+    <div class="col-12">
+      <div class="summary-card panel-card">
+        <div>
+          <h4>Ventas registradas</h4>
+          <p class="text-secondary">Total de registros y venta acumulada.</p>
+        </div>
+        <div class="summary-values">
+          <div>
+            <span>Registros</span>
+            <strong>{{ totalRegistros }}</strong>
+          </div>
+          <div>
+            <span>Venta acumulada</span>
+            <strong>S/ {{ totalVendido | number:'1.2-2' }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="panel-card">
+        <div class="toolbar-row">
+          <div>
+            <h4>Lista de ventas</h4>
+            <p class="text-secondary">Busca por observación o estado para encontrar ventas rápidamente.</p>
+          </div>
+          <div class="search-box">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Buscar por observación o estado"
+              [(ngModel)]="buscarTexto"
+              (ngModelChange)="actualizarFiltro()"
+            />
+          </div>
+        </div>
+
+        <div *ngIf="ventasFiltradas.length === 0" class="empty-list">
+          <i class="bi bi-archive"></i>
+          <h5>No se encontraron ventas</h5>
+          <p>Intenta con otro término o revisa la conexión al backend.</p>
+        </div>
+
+        <div class="table-responsive" *ngIf="ventasFiltradas.length > 0">
+          <table class="table align-middle modern-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Observación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let venta of ventasFiltradas">
+                <td>#{{ venta.id }}</td>
+                <td>{{ venta.fechaVenta | date:'dd MMM yyyy, HH:mm' }}</td>
+                <td>S/ {{ venta.total | number:'1.2-2' }}</td>
+                <td>
+                  <span class="badge" [ngClass]="estadoBadge(venta.estado)">
+                    {{ venta.estado }}
+                  </span>
+                </td>
+                <td>{{ venta.observacion || 'Sin observación' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<section class="asistente-page">
+  <div class="page-header">
+    <div>
+      <span class="section-label">Asistente IA</span>
+      <h2>Asistente virtual</h2>
+      <p class="text-muted">Pregunta al asistente sobre tu inventario y ventas.</p>
+    </div>
+    <div class="header-badge">
+      <i class="bi bi-robot"></i>
+      Asistente IA
+    </div>
+  </div>
+
+  <div class="panel-card chat-card">
+      <div class="chat-window">
+        <div *ngFor="let m of mensajes" class="chat-msg" [ngClass]="m.origen">
+          <div class="avatar" *ngIf="m.origen === 'asistente'">
+            <i class="bi bi-robot"></i>
+          </div>
+          <div class="buble">{{ m.texto }}</div>
+          <div class="avatar user" *ngIf="m.origen === 'usuario'">
+            <i class="bi bi-person-circle"></i>
+          </div>
+        </div>
+
+        <div *ngIf="cargando" class="chat-loading">
+          <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+          <small>Asistente respondiendo...</small>
+        </div>
+      </div>
+
+      <div class="chat-actions">
+      <div class="quick-chips mb-2">
+        <button class="btn btn-outline-secondary btn-sm me-2" *ngFor="let q of quicks" (click)="enviarPregunta(q)">{{ q }}</button>
+      </div>
+
+      <div class="d-flex gap-2">
+        <input [(ngModel)]="entrada" (keyup.enter)="enviarPregunta()" class="form-control" placeholder="Pregunta lo que quieras sobre ventas, productos o inventario" />
+        <button class="btn btn-primary" [disabled]="cargando || !entrada.trim()" (click)="enviarPregunta()">Enviar</button>
+      </div>
+    </div>
+  </div>
+</section>

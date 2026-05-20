@@ -1,0 +1,139 @@
+@import '~bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  color-scheme: light;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  --bg: #f4f7fb;
+  --text: #111827;
+  --text-secondary: #4b5563;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: rgba(15,23,42,0.08);
+  --brand-500: #4f46e5;
+  --brand-600: #4338ca;
+  --muted-700: #64748b;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --topbar-bg: #ffffff;
+  --topbar-text: #111827;
+  --sidebar-bg: #111827;
+  --sidebar-text: #f8fafc;
+  --link-bg-hover: rgba(79,70,229,0.12);
+  --link-text: rgba(255,255,255,0.9);
+  --link-text-active: #ffffff;
+  --shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+.card {
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+}
+
+.btn-primary:hover {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+}
+
+/* Design tokens */
+.panel-card, .card, .dashboard-card, .recommendation-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(15,23,42,0.06);
+  border: 1px solid var(--card-border);
+}
+
+.badge-pill {
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+}
+
+/* Utility */
+.muted { color: var(--muted-700); }
+.text-brand { color: var(--brand-500); }
+.card-strong { font-weight: 900; font-size: 1.25rem; }
+
+.dark-theme {
+  color-scheme: dark;
+  --bg: #020617;
+  --text: #e6eef8;
+  --text-secondary: #94a3b8;
+  --surface: #08102a;
+  --surface-alt: #0f172a;
+  --card-bg: #071a2b;
+  --card-border: rgba(255,255,255,0.08);
+  --brand-500: #8b5cf6;
+  --brand-600: #7c3aed;
+  --muted-700: #94a3b8;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+  --topbar-bg: #071028;
+  --topbar-text: #e6eef8;
+  --sidebar-bg: #020617;
+  --sidebar-text: #f8fafc;
+  --link-bg-hover: rgba(255,255,255,0.08);
+  --link-text: rgba(255,255,255,0.92);
+  --link-text-active: #ffffff;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.dark-theme body,
+.dark-theme .app-shell,
+.dark-theme .main-content {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.dark-theme .panel-card,
+.dark-theme .card {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.65) !important;
+}
+
+.dark-theme .topbar {
+  background: var(--topbar-bg) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+
+.dark-theme .sidebar {
+  background: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+}
+
+.dark-theme .text-muted { color: var(--muted-700) !important; }
+
+.dark-theme .btn-primary,
+.dark-theme .btn-success,
+.dark-theme .btn-warning,
+.dark-theme .btn-danger {
+  color: #ffffff;
+}
+
